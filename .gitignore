@@ -482,3 +482,30 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+##
+## Overload: Node / React / Expo
+##
+
+# Keep the example env file
+!.env.example
+.env.*
+!.env.example
+
+# Build output
+dist/
+web-build/
+
+# Expo
+.expo/
+expo-env.d.ts
+
+# Logs and caches
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+.eslintcache
+
+# OS
+.DS_Store
+Thumbs.db
