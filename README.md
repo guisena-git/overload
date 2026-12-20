@@ -2,7 +2,7 @@
 
 > Track your workouts. Let AI help you progress.
 
-**Overload** is an Android workout tracker inspired by FitNotes, with an AI coach that analyzes
+**Overload** is a workout tracker inspired by FitNotes, running on Android and the web (iOS-ready), with an AI coach that analyzes
 your training history (volume, intensity, PRs, consistency) and recommends changes to your program.
 
 It is also a portfolio project: an end-to-end showcase of **C#**, **ASP.NET Core / .NET**,
@@ -13,12 +13,12 @@ It is also a portfolio project: an end-to-end showcase of **C#**, **ASP.NET Core
 ## Architecture
 
 ```
-┌──────────────────────┐     ┌──────────────────────┐
-│ Mobile app (Android) │     │ Web dashboard        │
-│ React Native + Expo  │     │ React + Vite         │
-└──────────┬───────────┘     └──────────┬───────────┘
-           │          HTTPS / JSON      │
-           └──────────────┬─────────────┘
+         ┌─────────────────────────────────┐
+         │ Overload app (one codebase)     │
+         │ Expo + React Native + NativeWind│
+         │ Android · Web · iOS (later)     │
+         └────────────────┬────────────────┘
+                          │ HTTPS / JSON
                 ┌─────────▼──────────┐        ┌──────────────┐
                 │ ASP.NET Core API   │───────▶│  Claude API  │
                 │ .NET 10 + EF Core  │        │ (AI coach)   │
@@ -32,10 +32,14 @@ It is also a portfolio project: an end-to-end showcase of **C#**, **ASP.NET Core
 | --- | --- |
 | `src/api/Overload.Api` | ASP.NET Core Web API (.NET 10 LTS), EF Core, SQL Server |
 | `tests/Overload.Api.Tests` | xUnit integration tests |
-| `src/mobile` | React Native app built with Expo (TypeScript) |
-| `src/web` | React + TypeScript dashboard built with Vite |
+| `src/app` | Universal app built with Expo (TypeScript): Android, web and, later, iOS |
 
-The apps are in English by default and support switching language (currently English and
+The app uses [Expo Router](https://docs.expo.dev/router/introduction/) for navigation (real URLs on
+the web), [NativeWind](https://www.nativewind.dev/) for Tailwind CSS styling on every platform and
+[React Native Reusables](https://reactnativereusables.com/) (the React Native port of shadcn/ui)
+for UI components, themed with Fluent 2-inspired colors.
+
+The app is in English by default and support switching language (currently English and
 Brazilian Portuguese) through [i18next](https://www.i18next.com/).
 
 ## Prerequisites
@@ -43,7 +47,7 @@ Brazilian Portuguese) through [i18next](https://www.i18next.com/).
 - [.NET SDK 10](https://dotnet.microsoft.com/download)
 - [Node.js 22 LTS](https://nodejs.org/) (or newer LTS)
 - SQL Server 2025: a native install **or** [Docker](https://www.docker.com/)
-- For the mobile app: Android Studio with an emulator, or the Expo Go app on a device
+- For Android: Android Studio with an emulator, or a physical device (see note below)
 
 ## Getting started
 
@@ -75,24 +79,23 @@ dotnet run --project src/api/Overload.Api
 # → http://localhost:5195/openapi/v1.json  (OpenAPI document, Development only)
 ```
 
-### 3. Web dashboard
+### 3. App (web and Android)
 
 ```bash
-cd src/web
+cd src/app
 npm install
-npm run dev
+npm run web        # opens in the browser
+npm run android    # opens on an Android emulator or device
 ```
 
-### 4. Mobile app
+`npm run build:web` exports a static web build to `src/app/dist`. iOS builds can be made later
+with [EAS Build](https://docs.expo.dev/build/introduction/), which does not require a Mac.
 
-```bash
-cd src/mobile
-npm install
-npm run android
-```
+> **Note:** the app uses Reanimated (required by NativeWind). If the Expo Go version on your
+> device does not match the project's SDK, use a development build (`npx expo run:android`).
 
 ## Development
 
 - AI agent guidance and project conventions: [`CLAUDE.md`](CLAUDE.md)
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/)
-- CI (GitHub Actions) builds and tests the API, web and mobile projects on every PR
+- CI (GitHub Actions) builds and tests the API and the app (typecheck, lint, web export) on every PR
