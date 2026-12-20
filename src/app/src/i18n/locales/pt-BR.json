@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "Overload",
+    "tagline": "Registre seus treinos. Deixe a IA ajudar você a progredir."
+  },
+  "home": {
+    "settingsTitle": "Preferências",
+    "settingsDescription": "Estas configurações valem na web, no Android e no iOS.",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro"
+  },
+  "languages": {
+    "en": "English",
+    "pt-BR": "Português (Brasil)"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "goHome": "Ir para a tela inicial"
+  }
+}

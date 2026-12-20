@@ -1,4 +1,6 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+This is a universal Expo/React Native application that targets Android, the web (React Native Web) and, later, iOS from one codebase. Prioritize mobile-first patterns, performance, and cross-platform compatibility: every screen must work on web and native.
+
+Styling uses NativeWind v4 (Tailwind CSS v3) with React Native Reusables components in `src/components/ui`. Theme tokens live in `src/global.css` (mirrored in `src/lib/theme.ts`).
 
 ## Expo has changed — do not trust your training data
 
