@@ -4,7 +4,7 @@ Guidance for AI coding agents (Claude Code and others) working in this repositor
 
 ## Project
 
-**Overload** is an Android workout tracker (in the spirit of FitNotes) with an AI coach that
+**Overload** is a workout tracker for Android and the web (iOS-ready) (in the spirit of FitNotes) with an AI coach that
 analyzes training statistics and recommends changes (load, volume, exercise selection, deloads).
 It is also a portfolio project showcasing C#, .NET, React, SQL Server and agentic AI coding,
 so code quality, tests and clear commit history matter as much as features.
@@ -16,8 +16,8 @@ so code quality, tests and clear commit history matter as much as features.
 | Backend API | ASP.NET Core Web API on .NET 10 (LTS), C# | `src/api/Overload.Api` |
 | Data access | EF Core 10 + SQL Server 2025 | `src/api/Overload.Api/Data` |
 | API tests | xUnit + `WebApplicationFactory` integration tests | `tests/Overload.Api.Tests` |
-| Mobile app | React Native with Expo (TypeScript), Android first | `src/mobile` |
-| Web dashboard | React + TypeScript + Vite | `src/web` |
+| App (Android, web, iOS later) | One universal Expo app: React Native + React Native Web, Expo Router (TypeScript) | `src/app` |
+| UI | NativeWind (Tailwind CSS v3) + React Native Reusables (shadcn/ui port), Fluent 2-inspired theme | `src/app/src/components/ui` |
 | AI | Claude API, called **only from the backend** (never from clients) | not yet implemented |
 | Local DB | Native SQL Server (Windows auth) or Docker (`docker-compose.yml`) | |
 
@@ -28,8 +28,12 @@ Overload.slnx            .NET solution (API + tests)
 global.json              pins the .NET SDK (10.0.x)
 docker-compose.yml       SQL Server 2025 container on host port 1434
 src/api/Overload.Api     ASP.NET Core Web API
-src/mobile               Expo app (has its own AGENTS.md with Expo-specific rules)
-src/web                  Vite + React dashboard
+src/app                  Universal Expo app (has its own AGENTS.md with Expo-specific rules)
+  src/app/               Expo Router routes (every file is a screen; _layout.tsx = navigator)
+  src/components/ui/     React Native Reusables components (owned code, edit freely)
+  src/lib/               cn() helper, theme tokens
+  src/i18n/              i18next setup and locale files
+  src/global.css         Tailwind entry + theme CSS variables (light/dark)
 tests/Overload.Api.Tests API tests
 ```
 
@@ -51,13 +55,12 @@ docker compose up -d --wait
 dotnet ef migrations add <Name> --project src/api/Overload.Api
 dotnet ef database update --project src/api/Overload.Api
 
-# Web (src/web)
-npm install && npm run dev         # dev server
-npm run lint && npm run build      # lint + type-check + build
-
-# Mobile (src/mobile)
-npm install && npm run android     # Expo dev server, opens on Android device/emulator
-npm run typecheck
+# App (src/app)
+npm install
+npm run web                        # Expo dev server in the browser
+npm run android                    # Expo dev server on Android device/emulator
+npm run typecheck && npm run lint  # tsc + ESLint (eslint-config-expo, no warnings allowed)
+npm run build:web                  # expo export --platform web -> dist/
 npx expo install <package>         # always use this instead of npm install for Expo deps
 ```
 
@@ -65,7 +68,7 @@ npx expo install <package>         # always use this instead of npm install for 
 
 - **Language:** all code, comments, commits, PRs and docs in **English**.
 - **i18n:** every user-facing string goes through i18next (`t('key')`). English (`en`) is the
-  default and source of truth; keep `pt-BR` in sync. Locale files live in `src/*/src/i18n/locales/`.
+  default and source of truth; keep `pt-BR` in sync. Locale files live in `src/app/src/i18n/locales/`.
 - **Commits:** [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`,
   `chore:`, `docs:`, `test:`, `refactor:`). One logical change per commit.
 - **Branches / PRs:** work on a feature branch, open a PR against `main`, CI must pass.
@@ -74,7 +77,14 @@ npx expo install <package>         # always use this instead of npm install for 
   help, async all the way, no warnings (`dotnet build -warnaserror` must pass).
 - **API:** controllers under `Controllers/`, EF configuration via `IEntityTypeConfiguration<T>`
   classes (picked up automatically by `OverloadDbContext`).
-- **TypeScript:** `strict` mode, function components and hooks, no `any`.
+- **TypeScript:** `strict` mode, function components and hooks, no `any`. Import app code via the
+  `@/` alias (maps to `src/app/src/`).
+- **UI:** one codebase for every platform. Build screens from `@/components/ui` and style with
+  Tailwind classes (`className`), not `StyleSheet`. Use theme tokens (`bg-background`,
+  `text-primary`, `border-border`…) instead of raw colors, so light/dark mode works. To add a
+  Reusables component, copy it from https://reactnativereusables.com (NativeWind variant) into
+  `src/components/ui`. Use `Platform.select` or `.web.tsx` / `.native.tsx` files only when a
+  platform really needs different behavior.
 - **Tests:** add or update tests with every behavior change. Prefer integration tests through
   `WebApplicationFactory<Program>` for endpoints.
 - **Secrets:** never commit secrets. Use `.env` (Docker), `dotnet user-secrets` (API keys,
@@ -91,5 +101,5 @@ The API reads the `ConnectionStrings:Overload` setting.
 
 ## Definition of done
 
-`dotnet build -warnaserror`, `dotnet test`, `npm run lint && npm run build` (web) and
-`npm run typecheck` (mobile) all pass, and new strings exist in both `en` and `pt-BR`.
+`dotnet build -warnaserror`, `dotnet test`, and in `src/app` `npm run typecheck`,
+`npm run lint` and `npm run build:web` all pass, and new strings exist in both `en` and `pt-BR`.

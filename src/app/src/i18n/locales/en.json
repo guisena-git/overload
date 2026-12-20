@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "Overload",
+    "tagline": "Track your workouts. Let AI help you progress."
+  },
+  "home": {
+    "settingsTitle": "Preferences",
+    "settingsDescription": "These settings apply on web, Android and iOS.",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "languages": {
+    "en": "English",
+    "pt-BR": "Português (Brasil)"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "goHome": "Go to home screen"
+  }
+}
