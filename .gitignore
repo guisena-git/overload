@@ -509,3 +509,6 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# draw.io backups
+*.bkp
