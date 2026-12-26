@@ -315,7 +315,7 @@
             <mxRectangle height="30" width="59" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="d5eoLQC7UPPgrKtEYJNJ-188" parent="d5eoLQC7UPPgrKtEYJNJ-186" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;align=left;spacingLeft=6;overflow=hidden;strokeColor=inherit;fontSize=16;" value="PerceivedExertion | int | Null" vertex="1">
+        <mxCell id="d5eoLQC7UPPgrKtEYJNJ-188" parent="d5eoLQC7UPPgrKtEYJNJ-186" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;align=left;spacingLeft=6;overflow=hidden;strokeColor=inherit;fontSize=16;" value="PerceivedExertion |&amp;nbsp;&lt;span dir=&quot;ltr&quot; style=&quot;white-space: pre-wrap;&quot;&gt;decimal(3,1)&lt;/span&gt;&amp;nbsp;| Null" vertex="1">
           <mxGeometry height="30" width="351" x="59" as="geometry">
             <mxRectangle height="30" width="351" as="alternateBounds" />
           </mxGeometry>
