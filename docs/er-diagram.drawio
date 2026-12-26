@@ -214,7 +214,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="d5eoLQC7UPPgrKtEYJNJ-71" parent="1" style="shape=table;tableRender=collapsed;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;strokeColor=default;fontSize=16;" value="WorkoutSet" vertex="1">
-          <mxGeometry height="240" width="410" x="1150" y="200" as="geometry" />
+          <mxGeometry height="270" width="410" x="1150" y="200" as="geometry" />
         </mxCell>
         <mxCell id="d5eoLQC7UPPgrKtEYJNJ-72" parent="d5eoLQC7UPPgrKtEYJNJ-71" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeColor=inherit;fontSize=16;" value="" vertex="1">
           <mxGeometry height="30" width="410" y="30" as="geometry" />
@@ -303,6 +303,19 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="d5eoLQC7UPPgrKtEYJNJ-171" parent="d5eoLQC7UPPgrKtEYJNJ-169" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;align=left;spacingLeft=6;overflow=hidden;strokeColor=inherit;fontSize=16;" value="Comment | nvarchar(1000) | Null" vertex="1">
+          <mxGeometry height="30" width="351" x="59" as="geometry">
+            <mxRectangle height="30" width="351" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d5eoLQC7UPPgrKtEYJNJ-186" parent="d5eoLQC7UPPgrKtEYJNJ-71" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeColor=inherit;fontSize=16;" vertex="1">
+          <mxGeometry height="30" width="410" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="d5eoLQC7UPPgrKtEYJNJ-187" parent="d5eoLQC7UPPgrKtEYJNJ-186" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;overflow=hidden;strokeColor=inherit;fontSize=16;" vertex="1">
+          <mxGeometry height="30" width="59" as="geometry">
+            <mxRectangle height="30" width="59" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d5eoLQC7UPPgrKtEYJNJ-188" parent="d5eoLQC7UPPgrKtEYJNJ-186" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;align=left;spacingLeft=6;overflow=hidden;strokeColor=inherit;fontSize=16;" value="PerceivedExertion | int | Null" vertex="1">
           <mxGeometry height="30" width="351" x="59" as="geometry">
             <mxRectangle height="30" width="351" as="alternateBounds" />
           </mxGeometry>
