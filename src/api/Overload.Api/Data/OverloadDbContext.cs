@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Overload.Api.Domain;
 
 namespace Overload.Api.Data;
 
@@ -8,6 +9,10 @@ namespace Overload.Api.Data;
 /// </summary>
 public class OverloadDbContext(DbContextOptions<OverloadDbContext> options) : DbContext(options)
 {
+    public DbSet<User> Users => Set<User>();
+    public DbSet<MuscleGroup> MuscleGroups => Set<MuscleGroup>();
+    public DbSet<Exercise> Exercises => Set<Exercise>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
