@@ -1,0 +1,43 @@
+{
+    // Task Buttons extension: status bar buttons that run tasks from tasks.json (matched by label).
+    "VsCodeTaskButtons.showCounter": false,
+    "VsCodeTaskButtons.tasks": [
+        {
+            "label": "$(rocket) Dev",
+            "task": "Dev: API + web",
+            "tooltip": "Start the API and the web app"
+        },
+        {
+            "label": "$(server) API",
+            "task": "API: run",
+            "tooltip": "Run the API on http://localhost:5195"
+        },
+        {
+            "label": "$(globe) Web",
+            "task": "App: web",
+            "tooltip": "Run the app in the browser"
+        },
+        {
+            "label": "$(device-mobile) Phone",
+            "task": "App: phone (Expo Go)",
+            "tooltip": "Start Expo and scan the QR code with Expo Go"
+        },
+        {
+            "label": "$(beaker) Test",
+            "task": "API: test",
+            "tooltip": "Run the API tests"
+        },
+        {
+            "label": "$(checklist) More",
+            "tooltip": "Builds, checks and database",
+            "tasks": [
+                { "label": "$(pass-filled) Check everything", "task": "Check: everything", "description": "Definition of done" },
+                { "label": "$(tools) API: build", "task": "API: build", "description": "dotnet build -warnaserror" },
+                { "label": "$(check) App: checks", "task": "App: checks", "description": "typecheck + lint + build web" },
+                { "label": "$(package) App: install", "task": "App: install", "description": "npm ci" },
+                { "label": "$(database) DB: Docker up", "task": "DB: Docker up", "description": "SQL Server on port 1434" },
+                { "label": "$(debug-stop) DB: Docker down", "task": "DB: Docker down" }
+            ]
+        }
+    ]
+}

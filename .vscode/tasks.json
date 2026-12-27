@@ -1,0 +1,124 @@
+{
+  // VS Code tasks: run them from Ctrl+Shift+P > "Tasks: Run Task",
+  // or from the status bar buttons (Task Buttons extension, see settings.json).
+  "version": "2.0.0",
+  "tasks": [
+    // ---------- API (.NET) ----------
+    {
+      "label": "API: run",
+      "detail": "dotnet run on http://localhost:5195",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "src/api/Overload.Api"],
+      "problemMatcher": "$msCompile",
+      "presentation": { "panel": "dedicated", "group": "dev" }
+    },
+    {
+      "label": "API: build",
+      "detail": "dotnet build -warnaserror",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "-warnaserror"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "API: test",
+      "detail": "dotnet test",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "test", "isDefault": true }
+    },
+
+    // ---------- App (Expo) ----------
+    {
+      "label": "App: web",
+      "detail": "Expo dev server in the browser",
+      "type": "npm",
+      "script": "web",
+      "path": "src/app",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "dev" }
+    },
+    {
+      "label": "App: phone (Expo Go)",
+      "detail": "Expo dev server; scan the QR code with Expo Go",
+      "type": "npm",
+      "script": "start",
+      "path": "src/app",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "focus": true }
+    },
+    {
+      "label": "App: install",
+      "detail": "npm ci (exact versions from package-lock.json)",
+      "type": "shell",
+      "command": "npm ci",
+      "options": { "cwd": "${workspaceFolder}/src/app" },
+      "problemMatcher": []
+    },
+    {
+      "label": "App: typecheck",
+      "type": "npm",
+      "script": "typecheck",
+      "path": "src/app",
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "App: lint",
+      "type": "npm",
+      "script": "lint",
+      "path": "src/app",
+      "problemMatcher": "$eslint-stylish"
+    },
+    {
+      "label": "App: build web",
+      "type": "npm",
+      "script": "build:web",
+      "path": "src/app",
+      "problemMatcher": []
+    },
+    {
+      "label": "App: checks",
+      "detail": "typecheck, then lint, then build web (same as CI)",
+      "dependsOrder": "sequence",
+      "dependsOn": ["App: typecheck", "App: lint", "App: build web"],
+      "problemMatcher": []
+    },
+
+    // ---------- Database (Docker) ----------
+    {
+      "label": "DB: Docker up",
+      "detail": "SQL Server 2025 container on port 1434",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "up", "-d", "--wait"],
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: Docker down",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "down"],
+      "problemMatcher": []
+    },
+
+    // ---------- Combined ----------
+    {
+      "label": "Dev: API + web",
+      "detail": "Starts the API and the web app side by side",
+      "dependsOrder": "parallel",
+      "dependsOn": ["API: run", "App: web"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Check: everything",
+      "detail": "Definition of done: API build + tests, app checks",
+      "dependsOrder": "sequence",
+      "dependsOn": ["API: build", "API: test", "App: checks"],
+      "problemMatcher": []
+    }
+  ]
+}

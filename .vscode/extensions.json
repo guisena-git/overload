@@ -1,0 +1,7 @@
+{
+  // VS Code suggests these extensions when someone opens the repository.
+  "recommendations": [
+    // Status bar buttons for the tasks in tasks.json (configured in settings.json).
+    "spencerwmiles.vscode-task-buttons"
+  ]
+}
