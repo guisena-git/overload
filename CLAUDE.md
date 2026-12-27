@@ -80,7 +80,8 @@ dotnet run --project src/api/Overload.Api   # API on http://localhost:5195 (heal
 cp .env.example .env               # then set MSSQL_SA_PASSWORD
 docker compose up -d --wait
 
-# EF Core migrations (needs: dotnet tool install --global dotnet-ef)
+# EF Core migrations (dotnet-ef is a local tool pinned in dotnet-tools.json)
+dotnet tool restore                # once per clone, and after the tool version changes
 dotnet ef migrations add <Name> --project src/api/Overload.Api
 dotnet ef database update --project src/api/Overload.Api
 
