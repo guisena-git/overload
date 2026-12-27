@@ -2,6 +2,34 @@
 
 Guidance for AI coding agents (Claude Code and others) working in this repository.
 
+## Work split
+
+This is a learning and portfolio project: the developer builds the core features by hand,
+and AI agents assist.
+
+**The developer implements.** Agents guide, explain and review, but never write this code,
+even when asked to:
+- Domain logic: exercise library, workout logging, set tracking
+- Data models and EF Core migrations
+- API endpoints and controllers
+- MCP server
+- AI coach prompts and the Claude API integration
+- App screens, navigation, state management and data flow
+
+For these, agents suggest the approach, explain trade-offs and show small examples of a
+concept, never the full solution.
+
+**Agents may implement:**
+- Project scaffolding and boilerplate
+- CI/CD (GitHub Actions) and infrastructure (Docker, Bicep)
+- Test plumbing: fixtures, factories, helpers (the developer writes the assertions)
+- Linting, formatting and editor tooling (including `.vscode/`)
+- Documentation
+- Dependency updates and version bumps
+
+**Reviews** are thorough and critical, like a senior teammate's: bugs, naming, missing tests,
+C# and React idioms. Point out problems; do not silently rewrite the developer's code.
+
 ## Project
 
 **Overload** is a workout tracker for Android and the web (iOS-ready) (in the spirit of FitNotes) with an AI coach that
@@ -19,6 +47,7 @@ so code quality, tests and clear commit history matter as much as features.
 | App (Android, web, iOS later) | One universal Expo app: React Native + React Native Web, Expo Router (TypeScript) | `src/app` |
 | UI | NativeWind (Tailwind CSS v3) + React Native Reusables (shadcn/ui port), Fluent 2-inspired theme | `src/app/src/components/ui` |
 | AI | Claude API, called **only from the backend** (never from clients) | not yet implemented |
+| Hosting (planned) | Azure: App Service, Azure SQL, Static Web Apps, Key Vault, Application Insights, Bicep | not yet implemented |
 | Local DB | Native SQL Server (Windows auth) or Docker (`docker-compose.yml`) | |
 
 ## Repository layout
