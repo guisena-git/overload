@@ -46,7 +46,7 @@ so code quality, tests and clear commit history matter as much as features.
 | API tests | xUnit + `WebApplicationFactory` integration tests | `tests/Overload.Api.Tests` |
 | App (Android, web, iOS later) | One universal Expo app: React Native + React Native Web, Expo Router (TypeScript) | `src/app` |
 | UI | NativeWind (Tailwind CSS v3) + React Native Reusables (shadcn/ui port), Fluent 2-inspired theme | `src/app/src/components/ui` |
-| AI | Claude API, called **only from the backend** (never from clients) | not yet implemented |
+| AI | Claude API and OpenAI embeddings, called **only from the backend** (never from clients). Decisions: `docs/ai-coach-decisions.md` | `src/api/Overload.Api/Coach` (setup only) |
 | Hosting (planned) | Azure: App Service, Azure SQL, Static Web Apps, Key Vault, Application Insights, Bicep | not yet implemented |
 | Local DB | Native SQL Server (Windows auth) or Docker (`docker-compose.yml`) | |
 
