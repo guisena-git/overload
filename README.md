@@ -79,6 +79,14 @@ dotnet run --project src/api/Overload.Api
 # → http://localhost:5195/openapi/v1.json  (OpenAPI document, Development only)
 ```
 
+**API keys (AI coach only).** The API and the tests run without them. Store them in user secrets,
+outside the repository:
+
+```bash
+dotnet user-secrets set "Anthropic:ApiKey" "<your key>" --project src/api/Overload.Api
+dotnet user-secrets set "OpenAI:ApiKey" "<your key>" --project src/api/Overload.Api
+```
+
 ### 3. App (web and Android)
 
 ```bash
@@ -97,5 +105,6 @@ with [EAS Build](https://docs.expo.dev/build/introduction/), which does not requ
 ## Development
 
 - AI agent guidance and project conventions: [`CLAUDE.md`](CLAUDE.md)
+- AI coach design and reasons: [`docs/ai-coach-decisions.md`](docs/ai-coach-decisions.md)
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/)
 - CI (GitHub Actions) builds and tests the API and the app (typecheck, lint, web export) on every PR

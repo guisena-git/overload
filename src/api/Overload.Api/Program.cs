@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Overload.Api.Coach;
 using Overload.Api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 // (appsettings.{Environment}.json, user secrets or environment variables).
 builder.Services.AddDbContext<OverloadDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Overload")));
+
+builder.Services.AddCoach();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
