@@ -1,0 +1,33 @@
+{
+  "exercise": "Overhead Press",
+  "asOf": "2026-12-28T00:00:00-03:00",
+  "workouts": [
+    {
+      "startedAt": "2026-11-11T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 6, "weightKg": 40, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 3, "reps": 6, "weightKg": 40, "isWarmup": false, "perceivedExertion": 8.5 },
+        { "position": 4, "reps": 5, "weightKg": 40, "isWarmup": false, "perceivedExertion": 9 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-02T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 6, "weightKg": 40, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 3, "reps": 6, "weightKg": 40, "isWarmup": false, "perceivedExertion": 8.5 },
+        { "position": 4, "reps": 6, "weightKg": 40, "isWarmup": false, "perceivedExertion": 9 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-18T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 6, "weightKg": 40, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 3, "reps": 5, "weightKg": 40, "isWarmup": false, "perceivedExertion": 9 },
+        { "position": 4, "reps": 5, "weightKg": 40, "isWarmup": false, "perceivedExertion": 9 }
+      ]
+    }
+  ]
+}
