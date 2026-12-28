@@ -23,6 +23,12 @@ generate the answer from them.
 | The limits are settings | They can change without code changes, and later by experience level | Constants in code | More settings to validate, done at startup |
 | Fewer than 4 sessions in 8 weeks is "not enough data", answered without calling the model | The model can't invent a cause it is never asked for | Ask the model to admit uncertainty | The answer is a fixed message |
 | With 4 or more sessions, at least 3 empty weeks is "irregular training" | Separates missed weeks from missing data | One rule for both | A product choice, like the 2% |
+| 1RM is estimated with Epley: `weight × (1 + reps / 30)`. With 1 rep, it is the weight itself | Simple, widely used and easy to check by hand | Brzycki, which gives almost the same result up to 10 reps | It is an estimate, not a tested max |
+| Sets above 12 reps don't count for the 1RM, but still count as volume | The more reps in a set, the less reliable the estimate | Use every set | Someone who only trains above 12 reps always gets "not enough data" |
+| Both periods need a valid 1RM. Without one, the answer is "not enough data" | There is nothing to compare | Compare with older workouts | A 4-week break gives no conclusion |
+| 5 or fewer working sets per week is "low volume", looking only at the current 4 weeks | The flag leads to the advice "add sets", which is outdated if the user already did | Flag it when either period is low | The limit is a product choice. Low volume in the previous period is only visible in the numbers |
+| Average weekly sets ignore empty weeks | Missed weeks already have their own flag. With them, `irregular-training.json` would drop from 10 to 5 sets and also look like low volume | Divide by all 4 weeks | The average describes the weeks trained, not the whole month |
+| "Irregular" and "low volume" are flags, separate from the status | On a plateau they are probable causes; when progressing they are warnings | One status for each combination | The coach must read three values |
 | OpenAI `text-embedding-3-small` creates the embeddings | Claude has no embeddings API. OpenAI has an official .NET library, and the cost for eight texts is negligible | Voyage AI, whose .NET package is maintained by the community | A second provider and API key |
 | Vectors stay in memory, compared with cosine similarity in our own code | Eight texts need no database, and it shows how the search works | SQL Server 2025 vector columns, or a dedicated vector database | Embeddings are created again after each restart |
 | The texts are our own summaries of open-access studies | Answers can cite a real source | General fitness articles | Each summary must be checked against its study |
@@ -45,7 +51,11 @@ The chat model is a setting. It starts as Claude Opus 5.6, to be compared with a
   so the 2% limit means 2% every 4 weeks. Adding 0.4 kg a week to a 100 kg lift gives about 1.6%
   between periods, a plateau, although the lift grows 2.8% from the first week to the last. This
   mostly affects experienced lifters, who gain slowly. We keep the rule because comparing the first
-  week with the last would hide a recent plateau and let one bad day change the result.
+  week with the last would hide a recent plateau and let one bad day change the result. See
+  [#53](https://github.com/guisena-git/overload/issues/53).
+- **New users can look irregular.** Weeks before someone's first workout count as empty. A person who
+  started 5 weeks ago and never missed a week has 3 empty weeks, enough for the "irregular training"
+  flag.
 
 ## Sample workouts
 
@@ -67,10 +77,3 @@ results the same whenever the tests run. Warm-up sets are included and marked.
 The files in `src/api/Overload.Api/Coach/Studies` credit the authors, with a link and license.
 All start as `"status": "draft"`. Change it to `"verified"` after checking the summary against
 the study. For `long-breaks.json`, only the abstract was read.
-
-## Still to decide
-
-- Which formula estimates the 1RM (Epley and Brzycki are common ones).
-- How many weekly sets count as low volume.
-- Whether average weekly sets include empty weeks. If they do, irregular training also looks like
-  low volume.
