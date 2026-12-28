@@ -20,6 +20,11 @@ public static class CoachServiceCollectionExtensions
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
+        services.AddOptions<AnalysisLimits>()
+            .BindConfiguration(AnalysisLimits.SectionName)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
         services.AddSingleton<IAnthropicClient>(provider =>
             new AnthropicClient { ApiKey = GetApiKey(provider, AnthropicApiKeyName) });
 
