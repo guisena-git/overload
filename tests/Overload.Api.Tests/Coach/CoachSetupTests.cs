@@ -11,14 +11,18 @@ namespace Overload.Api.Tests.Coach;
 public class CoachSetupTests(WebApplicationFactory<Program> factory)
     : IClassFixture<WebApplicationFactory<Program>>
 {
-    [Fact]
-    public void Startup_WithInvalidSetting_Fails()
+    [Theory]
+    [InlineData("Coach:RetrievedStudies", "0", nameof(CoachOptions.RetrievedStudies))]
+    [InlineData("Coach:RetrievedStudies", "21", nameof(CoachOptions.RetrievedStudies))]
+    [InlineData("Coach:ChatModel", "", nameof(CoachOptions.ChatModel))]
+    [InlineData("Coach:EmbeddingModel", "", nameof(CoachOptions.EmbeddingModel))]
+    public void Startup_WithInvalidSetting_Fails(string settingName, string value, string propertyName)
     {
-        using var invalid = WithSetting("Coach:ComparisonWeeks", "0");
+        using var invalid = WithSetting(settingName, value);
 
         var exception = Assert.Throws<OptionsValidationException>(() => invalid.CreateClient());
 
-        Assert.Contains(nameof(CoachOptions.ComparisonWeeks), exception.Message);
+        Assert.Contains(propertyName, exception.Message);
     }
 
     [Theory]
