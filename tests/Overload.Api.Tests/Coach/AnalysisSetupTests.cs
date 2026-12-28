@@ -18,7 +18,7 @@ public class AnalysisSetupTests(WebApplicationFactory<Program> factory)
     [InlineData("Analysis:LowVolumeWeeklySets", "0", nameof(AnalysisLimits.LowVolumeWeeklySets))]
     [InlineData("Analysis:LowVolumeWeeklySets", "31", nameof(AnalysisLimits.LowVolumeWeeklySets))]
     [InlineData("Analysis:MaxRepsForOneRepMaxEstimate", "0", nameof(AnalysisLimits.MaxRepsForOneRepMaxEstimate))]
-    [InlineData("Analysis:MaxRepsForOneRepMaxEstimate", "31", nameof(AnalysisLimits.MaxRepsForOneRepMaxEstimate ))]
+    [InlineData("Analysis:MaxRepsForOneRepMaxEstimate", "31", nameof(AnalysisLimits.MaxRepsForOneRepMaxEstimate))]
     public void Startup_WithInvalidSetting_Fails(string settingName, string value, string propertyName)
     {
         using var invalid = WithSetting(settingName, value);

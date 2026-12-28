@@ -18,6 +18,7 @@ public static class OneRepMax
 
     /// <summary>Estimates the best 1RM, in kg, from a collection of sets.</summary>
     /// <remarks>Ignores warmup sets, sets with reps above the limit and failed sets (reps = 0).</remarks>
+    /// <remarks>Returns null if there are no valid sets.</remarks>
     public static decimal? BestEstimate(IEnumerable<SetEntry> sets, AnalysisLimits limits)
     {
         var best = sets
