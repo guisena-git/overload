@@ -39,6 +39,14 @@ The chat model is a setting. It starts as Claude Opus 5.6, to be compared with a
 - **Eight short summaries would fit in one prompt.** Retrieval isn't required at this size. It
   proves search and citations before the library grows to full studies.
 
+## Known limits
+
+- **Slow, steady progress can count as a plateau.** The code compares the best 1RM of each period,
+  so the 2% limit means 2% every 4 weeks. Adding 0.4 kg a week to a 100 kg lift gives about 1.6%
+  between periods, a plateau, although the lift grows 2.8% from the first week to the last. This
+  mostly affects experienced lifters, who gain slowly. We keep the rule because comparing the first
+  week with the last would hide a recent plateau and let one bad day change the result.
+
 ## Sample workouts
 
 There are no workout tables yet, so the coach reads `src/api/Overload.Api/Coach/SampleWorkouts`.
