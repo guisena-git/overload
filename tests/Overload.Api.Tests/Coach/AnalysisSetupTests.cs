@@ -1,11 +1,9 @@
-using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Options;
 using Overload.Api.Coach;
 
 namespace Overload.Api.Tests.Coach;
 
-public class AnalysisSetupTests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>
+public class AnalysisSetupTests
 {
     [Theory]
     [InlineData("Analysis:ComparisonWeeks", "0", nameof(AnalysisLimits.ComparisonWeeks))]
@@ -21,13 +19,9 @@ public class AnalysisSetupTests(WebApplicationFactory<Program> factory)
     [InlineData("Analysis:MaxRepsForOneRepMaxEstimate", "31", nameof(AnalysisLimits.MaxRepsForOneRepMaxEstimate))]
     public void Startup_WithInvalidSetting_Fails(string settingName, string value, string propertyName)
     {
-        using var invalid = WithSetting(settingName, value);
-
-        var exception = Assert.Throws<OptionsValidationException>(() => invalid.CreateClient());
+        var exception = Assert.Throws<OptionsValidationException>(
+            () => StartupValidation.Run(settingName, value));
 
         Assert.Contains(propertyName, exception.Message);
     }
-
-    private WebApplicationFactory<Program> WithSetting(string name, string value) =>
-        factory.WithWebHostBuilder(builder => builder.UseSetting(name, value));
 }

@@ -18,9 +18,8 @@ public class CoachSetupTests(WebApplicationFactory<Program> factory)
     [InlineData("Coach:EmbeddingModel", "", nameof(CoachOptions.EmbeddingModel))]
     public void Startup_WithInvalidSetting_Fails(string settingName, string value, string propertyName)
     {
-        using var invalid = WithSetting(settingName, value);
-
-        var exception = Assert.Throws<OptionsValidationException>(() => invalid.CreateClient());
+        var exception = Assert.Throws<OptionsValidationException>(
+            () => StartupValidation.Run(settingName, value));
 
         Assert.Contains(propertyName, exception.Message);
     }
