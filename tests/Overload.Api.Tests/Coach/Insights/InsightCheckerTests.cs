@@ -34,7 +34,7 @@ public class InsightCheckerTests
         Assert.Equal("weekly-sets", insights[0].Study.Id);
         Assert.Equal(CreateStudy("weekly-sets").Title, insights[0].Study.Title);
         Assert.Equal(CreateStudy("weekly-sets").Url, insights[0].Study.Url);
-        Assert.Equal(InsightFlag.LowVolume, insights[0].InsightFlag);
+        Assert.Equal(InsightFlag.LowVolume, insights[0].Flag);
         Assert.Equal("First-explanation", insights[0].Explanation);
         Assert.Equal("First-suggestion", insights[0].Suggestion);
     }
@@ -74,14 +74,14 @@ public class InsightCheckerTests
         Assert.Equal("weekly-sets", insights[0].Study.Id);
         Assert.Equal(CreateStudy("weekly-sets").Title, insights[0].Study.Title);
         Assert.Equal(CreateStudy("weekly-sets").Url, insights[0].Study.Url);
-        Assert.Equal(InsightFlag.LowVolume, insights[0].InsightFlag);
+        Assert.Equal(InsightFlag.LowVolume, insights[0].Flag);
         Assert.Equal("First-explanation", insights[0].Explanation);
         Assert.Equal("First-suggestion", insights[0].Suggestion);
 
         Assert.Equal("training-frequency", insights[1].Study.Id);
         Assert.Equal(CreateStudy("training-frequency").Title, insights[1].Study.Title);
         Assert.Equal(CreateStudy("training-frequency").Url, insights[1].Study.Url);
-        Assert.Equal(InsightFlag.IrregularTraining, insights[1].InsightFlag);
+        Assert.Equal(InsightFlag.IrregularTraining, insights[1].Flag);
         Assert.Equal("second-explanation", insights[1].Explanation);
         Assert.Equal("second-suggestion", insights[1].Suggestion);
     }
@@ -162,7 +162,7 @@ public class InsightCheckerTests
         Assert.Equal("weekly-sets", insights[0].Study.Id);
         Assert.Equal(CreateStudy("weekly-sets").Title, insights[0].Study.Title);
         Assert.Equal(CreateStudy("weekly-sets").Url, insights[0].Study.Url);
-        Assert.Equal(InsightFlag.LowVolume, insights[0].InsightFlag);
+        Assert.Equal(InsightFlag.LowVolume, insights[0].Flag);
         Assert.Equal("First-explanation", insights[0].Explanation);
         Assert.Equal("First-suggestion", insights[0].Suggestion);
     }
@@ -223,7 +223,7 @@ public class InsightCheckerTests
         Assert.Equal("weekly-sets", insights[0].Study.Id);
         Assert.Equal(CreateStudy("weekly-sets").Title, insights[0].Study.Title);
         Assert.Equal(CreateStudy("weekly-sets").Url, insights[0].Study.Url);
-        Assert.Equal(InsightFlag.LowVolume, insights[0].InsightFlag);
+        Assert.Equal(InsightFlag.LowVolume, insights[0].Flag);
         Assert.Equal("First-explanation", insights[0].Explanation);
         Assert.Equal("First-suggestion", insights[0].Suggestion);
     }
@@ -262,7 +262,7 @@ public class InsightCheckerTests
         Assert.Equal("weekly-sets", insights[0].Study.Id);
         Assert.Equal(CreateStudy("weekly-sets").Title, insights[0].Study.Title);
         Assert.Equal(CreateStudy("weekly-sets").Url, insights[0].Study.Url);
-        Assert.Equal(InsightFlag.LowVolume, insights[0].InsightFlag);
+        Assert.Equal(InsightFlag.LowVolume, insights[0].Flag);
         Assert.Equal("Second-explanation", insights[0].Explanation);
         Assert.Equal("Second-suggestion", insights[0].Suggestion);
     }

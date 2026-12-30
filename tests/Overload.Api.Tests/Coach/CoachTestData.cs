@@ -61,9 +61,31 @@ internal static class CoachTestData
         string explanation = "Test explanation",
         string suggestion = "Test suggestion") => new()
     {
-        InsightFlag = flag,
+        Flag = flag,
         Explanation = explanation,
         Suggestion = suggestion,
         StudyId = studyId
     };
+
+    /// <summary>Creates one checked insight for each flag, citing the study that fits it. Without flags, the list is empty.</summary>
+    public static IReadOnlyList<Insight> CreateInsights(params InsightFlag[] flags) =>
+        flags.Select(CreateInsight).ToList();
+
+    private static Insight CreateInsight(InsightFlag flag)
+    {
+        var study = CreateStudy(flag switch
+        {
+            InsightFlag.LowVolume => "weekly-sets",
+            InsightFlag.IrregularTraining => "training-frequency",
+            _ => throw new ArgumentOutOfRangeException(nameof(flag), flag, "Unknown flag.")
+        });
+
+        return new Insight
+        {
+            Flag = flag,
+            Explanation = "Test explanation",
+            Suggestion = "Test suggestion",
+            Study = new CitedStudy { Id = study.Id, Title = study.Title, Url = study.Url }
+        };
+    }
 }

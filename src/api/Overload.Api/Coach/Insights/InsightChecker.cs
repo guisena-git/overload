@@ -23,7 +23,7 @@ public static class InsightChecker
 
             var firstValidInsight = drafts.FirstOrDefault(
                 draft => 
-                    draft.InsightFlag == flag &&
+                    draft.Flag == flag &&
                     matches.Any(match => match.Study.Id == draft.StudyId)
                 );
         
@@ -32,7 +32,7 @@ public static class InsightChecker
                     var study = matches.First(match => match.Study.Id == firstValidInsight.StudyId).Study;
                     finalInsights.Add(new Insight
                     {
-                        InsightFlag = firstValidInsight.InsightFlag,
+                        Flag = firstValidInsight.Flag,
                         Explanation = firstValidInsight.Explanation,
                         Suggestion = firstValidInsight.Suggestion,
                         Study = new CitedStudy
@@ -48,7 +48,7 @@ public static class InsightChecker
         return finalInsights;
     }
 
-    private static bool IsFlagActive(InsightFlag flag, AnalysisResult result)
+    public static bool IsFlagActive(InsightFlag flag, AnalysisResult result)
     {
         var isActive = flag switch
         {
