@@ -2,6 +2,7 @@ using Microsoft.Extensions.Options;
 using Overload.Api.Coach;
 using Overload.Api.Coach.Analysis;
 using Overload.Api.Coach.Search;
+using static Overload.Api.Tests.Coach.CoachTestData;
 
 namespace Overload.Api.Tests.Coach.Search;
 
@@ -29,7 +30,7 @@ public class StudySearchTests
             CreateStudy("few weekly sets")
         };
         var search = CreateSearch(fakeEmbedder, studies);
-        var result = CreatePlateau();
+        var result = CreateResult(AnalysisStatus.Plateau);
 
         var foundStudies = await search.FindAsync(result);
 
@@ -66,7 +67,7 @@ public class StudySearchTests
             CreateStudy("stress")
         };
         var search = CreateSearch(fakeEmbedder, studies, retrievedStudies);
-        var result = CreatePlateau();
+        var result = CreateResult(AnalysisStatus.Plateau);
 
         var foundStudies = await search.FindAsync(result);
 
@@ -89,7 +90,7 @@ public class StudySearchTests
         var study = CreateStudy("few weekly sets");
         var studies = new List<Study> { study };
         var search = CreateSearch(fakeEmbedder, studies);
-        var result = CreatePlateau();
+        var result = CreateResult(AnalysisStatus.Plateau);
 
         await search.FindAsync(result);
 
@@ -112,7 +113,7 @@ public class StudySearchTests
         var study = CreateStudy("few weekly sets");
         var studies = new List<Study> { study };
         var search = CreateSearch(fakeEmbedder, studies);
-        var result = CreatePlateau();
+        var result = CreateResult(AnalysisStatus.Plateau);
 
         await search.FindAsync(result);
         await search.FindAsync(result);
@@ -138,7 +139,7 @@ public class StudySearchTests
         var study = CreateStudy("few weekly sets");
         var studies = new List<Study> { study };
         var search = CreateSearch(fakeEmbedder, studies);
-        var result = CreatePlateau();
+        var result = CreateResult(AnalysisStatus.Plateau);
 
         await Assert.ThrowsAsync<HttpRequestException>(
             () => search.FindAsync(result)
@@ -152,41 +153,4 @@ public class StudySearchTests
     private static StudySearch CreateSearch(
         FakeTextEmbedder embedder, IReadOnlyList<Study> studies, int retrievedStudies = 3) =>
         new(embedder, studies, Options.Create(new CoachOptions { RetrievedStudies = retrievedStudies }));
-
-    /// <summary>Creates a study whose title and summary both contain the id.</summary>
-    private static Study CreateStudy(string id) => new()
-    {
-        Id = id,
-        Title = $"Title of {id}",
-        Authors = "Test authors",
-        Journal = "Test journal",
-        Year = 2020,
-        Url = "https://example.com",
-        License = "CC BY 4.0",
-        LicenseUrl = "https://creativecommons.org/licenses/by/4.0/",
-        Status = "verified",
-        Summary = $"Summary of {id}"
-    };
-
-    /// <summary>Creates a plateau without flags. Its search text contains "Strength stopped improving".</summary>
-    private static AnalysisResult CreatePlateau()
-    {
-        var period = new PeriodStats
-        {
-            BestOneRepMaxKg = 100,
-            Sessions = 4,
-            EmptyWeeks = 0,
-            WorkingSetsPerTrainedWeek = 10
-        };
-
-        return new AnalysisResult
-        {
-            Status = AnalysisStatus.Plateau,
-            IsLowVolume = false,
-            IsIrregular = false,
-            PreviousPeriod = period,
-            CurrentPeriod = period,
-            GainPercent = 0
-        };
-    }
 }

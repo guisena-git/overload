@@ -1,5 +1,6 @@
 using Overload.Api.Coach.Analysis;
 using Overload.Api.Coach.Search;
+using static Overload.Api.Tests.Coach.CoachTestData;
 
 namespace Overload.Api.Tests.Coach.Search;
 
@@ -123,33 +124,5 @@ public class SearchTextTests
         {
             Thread.CurrentThread.CurrentCulture = originalCulture;
         }
-    }
-
-    /// <summary>Creates a result whose numbers match its flags: 2.5 weekly sets when volume is low, 4 empty weeks when irregular.</summary>
-    private static AnalysisResult CreateResult(
-        AnalysisStatus status, bool isLowVolume = false, bool isIrregular = false)
-    {
-        var period = new PeriodStats
-        {
-            BestOneRepMaxKg = 100,
-            Sessions = 4,
-            EmptyWeeks = isIrregular ? 2 : 0,
-            WorkingSetsPerTrainedWeek = isLowVolume ? 2.5m : 10m
-        };
-
-        return new AnalysisResult
-        {
-            Status = status,
-            IsLowVolume = isLowVolume,
-            IsIrregular = isIrregular,
-            PreviousPeriod = period with { WorkingSetsPerTrainedWeek = 10 },
-            CurrentPeriod = status == AnalysisStatus.Progressing ? period with { BestOneRepMaxKg = 108 } : period,
-            GainPercent = status switch
-            {
-                AnalysisStatus.Plateau => 0,
-                AnalysisStatus.Progressing => 8,
-                _ => null
-            }
-        };
     }
 }
