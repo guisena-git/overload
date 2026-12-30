@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OpenAI.Embeddings;
 using Overload.Api.Coach;
+using Overload.Api.Coach.Search;
 
 namespace Overload.Api.Tests.Coach;
 
@@ -27,6 +28,7 @@ public class CoachSetupTests(WebApplicationFactory<Program> factory)
     [Theory]
     [InlineData(typeof(IAnthropicClient), "Anthropic:ApiKey")]
     [InlineData(typeof(EmbeddingClient), "OpenAI:ApiKey")]
+    [InlineData(typeof(StudySearch), "OpenAI:ApiKey")]
     public void AiClient_WithoutApiKey_FailsNamingTheSetting(Type clientType, string settingName)
     {
         using var withoutKey = WithSetting(settingName, "");
@@ -40,11 +42,25 @@ public class CoachSetupTests(WebApplicationFactory<Program> factory)
     [Theory]
     [InlineData(typeof(IAnthropicClient), "Anthropic:ApiKey")]
     [InlineData(typeof(EmbeddingClient), "OpenAI:ApiKey")]
+    [InlineData(typeof(StudySearch), "OpenAI:ApiKey")]
     public void AiClient_WithApiKey_IsRegistered(Type clientType, string settingName)
     {
         using var withKey = WithSetting(settingName, "test-key");
 
         Assert.NotNull(withKey.Services.GetRequiredService(clientType));
+    }
+
+    // Input: StudySearch requested twice from the same app.
+    // Expected: the same object, so the study vectors are kept between searches.
+    [Fact]
+    public void StudySearch_RequestedTwice_IsTheSameObject()
+    {
+        using var withKey = WithSetting("OpenAI:ApiKey", "test-key");
+
+        var first = withKey.Services.GetRequiredService<StudySearch>();
+        var second = withKey.Services.GetRequiredService<StudySearch>();
+
+        Assert.Same(first, second);
     }
 
     private WebApplicationFactory<Program> WithSetting(string name, string value) =>

@@ -33,6 +33,7 @@
             "tasks": [
                 { "label": "$(pass-filled) Check everything", "task": "Check: everything", "description": "Definition of done" },
                 { "label": "$(tools) API: build", "task": "API: build", "description": "dotnet build -warnaserror" },
+                { "label": "$(search) API: real search check", "task": "API: real search check", "description": "Calls OpenAI and prints the scores" },
                 { "label": "$(check) App: checks", "task": "App: checks", "description": "typecheck + lint + build web" },
                 { "label": "$(package) App: install", "task": "App: install", "description": "npm ci" },
                 { "label": "$(database) DB: Docker up", "task": "DB: Docker up", "description": "SQL Server on port 1434" },

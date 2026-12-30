@@ -7,9 +7,11 @@ Guilherme made these decisions on 2026-12-27. Claude proposed the options and wr
 
 1. C# code compares the last 4 weeks of an exercise with the 4 weeks before.
 2. The code decides: not enough data, progressing, or plateau.
-3. For a plateau, the app finds the 3 study summaries closest to the situation.
-4. Claude receives the numbers and those summaries. It returns a probable cause, the numbers
-   behind it, one suggestion and its sources.
+3. For a plateau, or for progress with a flag (low volume or irregular training), the app finds the
+   3 study summaries closest to the situation.
+4. Claude receives the numbers and those summaries. For a plateau, it returns a probable cause, the
+   numbers behind it, one suggestion and its sources. For progress with a flag, it returns a warning
+   with its sources.
 
 This is RAG (retrieval-augmented generation): find relevant texts, add them to the prompt, then
 generate the answer from them.
@@ -29,8 +31,13 @@ generate the answer from them.
 | 5 or fewer working sets per week is "low volume", looking only at the current 4 weeks | The flag leads to the advice "add sets", which is outdated if the user already did | Flag it when either period is low | The limit is a product choice. Low volume in the previous period is only visible in the numbers |
 | Average weekly sets ignore empty weeks | Missed weeks already have their own flag. With them, `irregular-training.json` would drop from 10 to 5 sets and also look like low volume | Divide by all 4 weeks | The average describes the weeks trained, not the whole month |
 | "Irregular" and "low volume" are flags, separate from the status | On a plateau they are probable causes; when progressing they are warnings | One status for each combination | The coach must read three values |
-| OpenAI `text-embedding-3-small` creates the embeddings | Claude has no embeddings API. OpenAI has an official .NET library, and the cost for eight texts is negligible | Voyage AI, whose .NET package is maintained by the community | A second provider and API key |
-| Vectors stay in memory, compared with cosine similarity in our own code | Eight texts need no database, and it shows how the search works | SQL Server 2025 vector columns, or a dedicated vector database | Embeddings are created again after each restart |
+| OpenAI `text-embedding-3-small` creates the embeddings | Claude has no embeddings API. OpenAI has an official .NET library, and the cost for five texts is negligible | Voyage AI, whose .NET package is maintained by the community | A second provider and API key |
+| Vectors stay in memory, compared with cosine similarity in our own code | Five texts need no database, and it shows how the search works | SQL Server 2025 vector columns, or a dedicated vector database | Embeddings are created again after each restart |
+| The search text describes the status and the flags in sentences, with only the weekly sets and missed weeks as numbers | Embeddings compare topics much better than exact values. Claude still gets every number | Include the 1RM and the gain | The wording affects the results, so changing it means running the real API check again |
+| Each study is embedded as its title and summary | The title states the topic clearly | Summary only | Changing either one changes the vector |
+| A vector with only zeros throws an error | It has no direction, so its similarity is undefined. OpenAI should never return one | Count it as 0 similarity, which would tie every study and return the first files | One bad vector stops the search |
+| The search returns the scores with the studies | They show why a study was chosen | Return only the studies | The app doesn't use them yet |
+| The check with the real API runs only when `OVERLOAD_REAL_API` is `1`, and expects the right study in the top 2 | CI needs no key, and normal test runs make no paid calls. With five studies, a random top 3 would include the right one 60% of the time | Run it whenever a key exists | Someone must remember to run it after changing a summary or the search text |
 | The texts are our own summaries of open-access studies | Answers can cite a real source | General fitness articles | Each summary must be checked against its study |
 
 The chat model is a setting. It starts as Claude Opus 5.6, to be compared with a cheaper model later.
@@ -42,7 +49,7 @@ The chat model is a setting. It starts as Claude Opus 5.6, to be compared with a
   no significant difference in strength
   ([Ralston et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6081873)). For irregular
   training, the coach should point to the weekly work lost in missed sessions.
-- **Eight short summaries would fit in one prompt.** Retrieval isn't required at this size. It
+- **Five short summaries would fit in one prompt.** Retrieval isn't required at this size. It
   proves search and citations before the library grows to full studies.
 
 ## Known limits
@@ -56,6 +63,12 @@ The chat model is a setting. It starts as Claude Opus 5.6, to be compared with a
 - **New users can look irregular.** Weeks before someone's first workout count as empty. A person who
   started 5 weeks ago and never missed a week has 3 empty weeks, enough for the "irregular training"
   flag.
+- **The scores are close together.** In the check on 2026-12-29, the top 3 scores went from 0.46 to
+  0.57, because every study is about strength training. They can rank the studies, but a minimum
+  score would not work.
+- **No study is about missed weeks.** For irregular training, `deload-week` comes first and
+  `training-frequency` second. `deload-week` tested one planned week without training, so the coach
+  must not use it as proof of what irregular training does.
 
 ## Sample workouts
 
@@ -74,6 +87,14 @@ results the same whenever the tests run. Warm-up sets are included and marked.
 
 ## Study summaries
 
-The files in `src/api/Overload.Api/Coach/Studies` credit the authors, with a link and license.
-All start as `"status": "draft"`. Change it to `"verified"` after checking the summary against
-the study. For `long-breaks.json`, only the abstract was read.
+The files in `src/api/Overload.Api/Coach/Studies` credit the authors, with a link and license. A new
+file starts as `"status": "draft"` and becomes `"verified"` after its summary is checked against the
+study. A test fails if any study is still a draft.
+
+All five were verified on 2026-12-29. Three others were removed:
+
+| Study | Why |
+| --- | --- |
+| `rest-between-sets` | It measured muscle size, not strength |
+| `training-to-failure` | It measured muscle size, not strength |
+| `long-breaks` | It studied one planned 10-week break in untrained people. The coach compares only 8 weeks, so a break that long leaves nothing to analyze |

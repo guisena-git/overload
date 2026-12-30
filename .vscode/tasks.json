@@ -31,6 +31,17 @@
       "problemMatcher": "$msCompile",
       "group": { "kind": "test", "isDefault": true }
     },
+    {
+      // Needs the "OpenAI:ApiKey" user secret. The other test runs skip this check.
+      "label": "API: real search check",
+      "detail": "Study search with the real OpenAI API; prints the scores",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "--filter", "RealStudySearchTests", "--logger", "console;verbosity=detailed"],
+      "options": { "env": { "OVERLOAD_REAL_API": "1" } },
+      "problemMatcher": "$msCompile",
+      "presentation": { "focus": true }
+    },
 
     // ---------- App (Expo) ----------
     {
