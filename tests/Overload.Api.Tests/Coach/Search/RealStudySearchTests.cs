@@ -34,6 +34,29 @@ public class RealStudySearchTests(WebApplicationFactory<Program> factory, ITestO
         Assert.Contains(matches.Take(2), match => match.Study.Id == expectedStudyId);
     }
 
+
+    // Input: a sample workout file, analyzed with the default limits.
+    // Expected: both studies about its problem are on the top 3.
+    [RealApiTheory]
+    [InlineData("progressing-irregular-training-low-volume.json", new[] {"weekly-sets", "training-frequency"})]
+    [InlineData("low-volume-irregular-training.json", new[] {"weekly-sets", "training-frequency"})]
+    public async Task FindAsync_WithSampleWorkout_ReturnsBothExpectedStudis(string fileName, IReadOnlyList<string> expectedStudiesId)
+    {
+        var sampleWorkouts = SampleWorkouts.Load(fileName);
+        var result = TrainingAnalyzer.Analyze(sampleWorkouts, Limits);
+
+        var matches = await GetSearch().FindAsync(result);
+
+        foreach (var match in matches)
+        {
+            output.WriteLine($"{match.Score:F3} {match.Study.Id}");
+        }
+
+        foreach(string expectedStudyId in expectedStudiesId)
+        {
+            Assert.Contains(matches.Take(3), match => match.Study.Id == expectedStudyId);
+        }
+    }
     /// <summary>Returns the same search the app uses, connected to OpenAI.</summary>
     private StudySearch GetSearch() => factory.Services.GetRequiredService<StudySearch>();
 }
