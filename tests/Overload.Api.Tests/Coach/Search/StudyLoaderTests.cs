@@ -8,7 +8,7 @@ public class StudyLoaderTests
         Path.Combine(AppContext.BaseDirectory, "Coach", "Studies");
 
     // Input: the real studies folder.
-    // Expected: 8 studies.
+    // Expected: 5 studies.
     [Fact]
     public void Load_WithStudiesFolder_ReturnsAllStudies()
     {
@@ -16,7 +16,7 @@ public class StudyLoaderTests
 
         var studies = StudyLoader.Load(inputFolder);
 
-        Assert.Equal(8, studies.Count);
+        Assert.Equal(5, studies.Count);
     }
 
     // Input: the real studies folder.
@@ -68,7 +68,7 @@ public class StudyLoaderTests
         Assert.Equal("CC BY 4.0", study.License);
         Assert.Equal("https://creativecommons.org/licenses/by/4.0/", study.LicenseUrl);
         Assert.Equal(
-            "Doing more weekly sets of an exercise is linked to slightly larger strength gains. A review of nine studies compared 5 or fewer weekly sets per exercise with 5 to 9 and with 10 or more. Both higher ranges gained a little more strength, but the authors call the difference trivial. Low weekly volume can be one likely reason for slow progress, not a certain one. The studies included only men.",
+            "Doing more weekly sets of an exercise is linked to slightly larger strength gains. A review of nine studies compared 5 or fewer weekly sets per exercise with higher amounts. Doing more gained slightly more strength, but the authors call the difference trivial. Low weekly volume can be one likely reason for slow progress, not a certain one. The studies included only men.",
             study.Summary
         );
     }
@@ -86,7 +86,9 @@ public class StudyLoaderTests
         );
     }
 
-    [Fact(Skip = "The studies are still drafts. Enable after reviewing them, before the real API check.")]
+    // Input: the real studies folder.
+    // Expected: every study was checked against its source.
+    [Fact]
     public void Load_AllLoadedStudiesVerified_ReturnsValidStudies()
     {
         var inputFolder = StudiesFolder;
