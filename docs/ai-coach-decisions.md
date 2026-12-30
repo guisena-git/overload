@@ -80,7 +80,12 @@ results the same whenever the tests run. Warm-up sets are included and marked.
 | --- | --- | --- |
 | `low-volume.json` | 16 sessions, 4 working sets a week, no gain | Plateau, points to volume |
 | `irregular-training.json` | 8 sessions, 4 empty weeks, 10 working sets in each trained week, no gain | Plateau, points to missed weeks |
+| `low-volume-irregular-training.json` | 8 sessions, 4 empty weeks, 4 working sets in each trained week, no gain | Plateau, points to volume and missed weeks |
+| `plateau-no-flags.json` | 16 sessions, 10 working sets a week, no gain | No explanation found |
 | `progressing.json` | 16 sessions, 10 working sets a week, about 8% gain | No plateau |
+| `progressing-low-volume.json` | 16 sessions, 4 working sets a week, about 9.5% gain | No plateau, warns about volume |
+| `progressing-irregular-training.json` | 8 sessions, 4 empty weeks, 10 working sets in each trained week, about 8.8% gain | No plateau, warns about missed weeks |
+| `progressing-irregular-training-low-volume.json` | 8 sessions, 4 empty weeks, 4 working sets in each trained week, about 8.7% gain | No plateau, warns about volume and missed weeks |
 | `little-data.json` | 3 sessions, 5 empty weeks | Not enough data to conclude |
 
 `little-data.json` also meets the "irregular" limit on empty weeks, so the data check must come first.

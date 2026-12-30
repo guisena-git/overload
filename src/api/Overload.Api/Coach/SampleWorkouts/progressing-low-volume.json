@@ -1,0 +1,150 @@
+{
+  "exercise": "Incline Bench Press",
+  "asOf": "2026-12-28T00:00:00-03:00",
+  "workouts": [
+    {
+      "startedAt": "2026-11-03T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 50, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 50, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-11-06T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 50, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 50, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-11-10T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 50, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 50, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-11-13T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 50, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 50, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-11-17T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 52.5, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 52.5, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-11-20T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 52.5, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 52.5, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-11-24T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 52.5, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 52.5, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-11-27T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 52.5, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 52.5, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-01T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 55, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 55, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-04T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 55, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 55, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-08T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 55, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 55, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-11T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 55, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 55, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-15T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 57.5, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 57.5, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-18T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 57.5, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 57.5, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-22T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 57.5, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 57.5, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    },
+    {
+      "startedAt": "2026-12-25T18:30:00-03:00",
+      "sets": [
+        { "position": 1, "reps": 10, "weightKg": 20, "isWarmup": true, "perceivedExertion": null },
+        { "position": 2, "reps": 5, "weightKg": 35, "isWarmup": true, "perceivedExertion": null },
+        { "position": 3, "reps": 8, "weightKg": 57.5, "isWarmup": false, "perceivedExertion": 8 },
+        { "position": 4, "reps": 8, "weightKg": 57.5, "isWarmup": false, "perceivedExertion": 8.5 }
+      ]
+    }
+  ]
+}
