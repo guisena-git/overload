@@ -9,9 +9,12 @@ Guilherme made these decisions on 2026-12-27. Claude proposed the options and wr
 2. The code decides: not enough data, progressing, or plateau.
 3. For a plateau, or for progress with a flag (low volume or irregular training), the app finds the
    3 study summaries closest to the situation.
-4. Claude receives the numbers and those summaries. For a plateau, it returns a probable cause, the
-   numbers behind it, one suggestion and its sources. For progress with a flag, it returns a warning
-   with its sources.
+4. Claude receives the status, the flags, the average weekly sets, the missed weeks, the length of
+   the period analyzed and those summaries. For each flag, it returns an explanation, one suggestion
+   and the study behind them. The explanation is a probable cause for a plateau, and a warning for
+   progress.
+5. The code adds the full numbers of the analysis to the response. Claude never sees the 1RM or the
+   gain.
 
 This is RAG (retrieval-augmented generation): find relevant texts, add them to the prompt, then
 generate the answer from them.
@@ -28,12 +31,12 @@ generate the answer from them.
 | 1RM is estimated with Epley: `weight × (1 + reps / 30)`. With 1 rep, it is the weight itself | Simple, widely used and easy to check by hand | Brzycki, which gives almost the same result up to 10 reps | It is an estimate, not a tested max |
 | Sets above 12 reps don't count for the 1RM, but still count as volume | The more reps in a set, the less reliable the estimate | Use every set | Someone who only trains above 12 reps always gets "not enough data" |
 | Both periods need a valid 1RM. Without one, the answer is "not enough data" | There is nothing to compare | Compare with older workouts | A 4-week break gives no conclusion |
-| 5 or fewer working sets per week is "low volume", looking only at the current 4 weeks | The flag leads to the advice "add sets", which is outdated if the user already did | Flag it when either period is low | The limit is a product choice. Low volume in the previous period is only visible in the numbers |
+| 5 or fewer working sets per week is "low volume", looking only at the current 4 weeks | The flag leads to the advice "add sets", which is outdated if the user already did | Flag it when either period is low | The limit is a product choice. Low volume in the previous period is only visible in the numbers the code adds to the response |
 | Average weekly sets ignore empty weeks | Missed weeks already have their own flag. With them, `irregular-training.json` would drop from 10 to 5 sets and also look like low volume | Divide by all 4 weeks | The average describes the weeks trained, not the whole month |
 | "Irregular" and "low volume" are flags, separate from the status | On a plateau they are probable causes; when progressing they are warnings | One status for each combination | The coach must read three values |
 | OpenAI `text-embedding-3-small` creates the embeddings | Claude has no embeddings API. OpenAI has an official .NET library, and the cost for five texts is negligible | Voyage AI, whose .NET package is maintained by the community | A second provider and API key |
 | Vectors stay in memory, compared with cosine similarity in our own code | Five texts need no database, and it shows how the search works | SQL Server 2025 vector columns, or a dedicated vector database | Embeddings are created again after each restart |
-| The search text describes the status and the flags in sentences, with only the weekly sets and missed weeks as numbers | Embeddings compare topics much better than exact values. Claude still gets every number | Include the 1RM and the gain | The wording affects the results, so changing it means running the real API check again |
+| The search text describes the status and the flags in sentences, with only the weekly sets and missed weeks as numbers | Embeddings compare topics much better than exact values. Claude gets the same sentences, so it can't misquote the other numbers | Include the 1RM and the gain | The wording affects both the search and Claude's answer, so changing it means running the real API checks again |
 | Each study is embedded as its title and summary | The title states the topic clearly | Summary only | Changing either one changes the vector |
 | A vector with only zeros throws an error | It has no direction, so its similarity is undefined. OpenAI should never return one | Count it as 0 similarity, which would tie every study and return the first files | One bad vector stops the search |
 | The search returns the scores with the studies | They show why a study was chosen | Return only the studies | The app doesn't use them yet |
